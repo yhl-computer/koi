@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
+import rehypeCodeBlockEnhancer from './src/utils/rehype-code-block-enhancer.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,7 +20,8 @@ export default defineConfig({
     remarkRehype: {
       footnoteLabel: "脚注",
       footnoteBackLabel: '文档内容的脚注',
-    }
+    },
+    rehypePlugins: [rehypeCodeBlockEnhancer],
   },
 
   vite: {
